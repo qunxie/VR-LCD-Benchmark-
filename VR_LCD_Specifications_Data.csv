@@ -1,0 +1,13 @@
+Vendor,Product_Model,Display_Size_inches,Resolution_Width,Resolution_Height,PPI,Refresh_Rate_Hz,Color_Gamut,Backplane_Technology,Backlight_Type,Contrast_Ratio,Production_Status,Target_Application,Year_Introduced
+JDI,4K×4K IPS LCD Microdisplay,2.15,3840,3840,2527,,,LTPO,COA,,Development,VR/MR Headsets,2025
+JDI,2.1-inch LTPS TFT-LCD,2.1,,,1058,,,LTPS,Standard LED,,Mass Production,VR HMDs,2020
+BOE,2.56-inch 4K×4K LTPO COA LCD,2.56,3840,3840,2117,,85% NTSC,LTPO,COA,,Development,VR/MR Headsets,2025
+BOE,2.56-inch Fast LCD,2.56,2160,2160,1192,120,85% NTSC,TFT,Standard LED,,Mass Production,VR Headsets,2023
+BOE,2.48-inch MiniLED LCD,2.48,1800,1920,1058,90,100% DCI-P3,TFT,MiniLED,,Mass Production,VR Headsets,2023
+BOE,5.46-inch Fast LCD,5.46,1920,3664,773,120,,TFT,Standard LED,,Mass Production,Standalone VR,2023
+BOE,5.46-inch MiniLED LCD,5.46,2160,3840,807,,,TFT,MiniLED,,Development,Standalone VR,2024
+TCL-CSOT,2.1-inch 1512 PPI Mini LED,2.1,2280,2280,1512,120,,TFT,MiniLED,100000:1,Mass Production,VR Headsets (Varjo XR-4),2023
+TCL-CSOT,2.1-inch LTPO-VR Fast-LCD,2.1,2280,2280,1512,,,LTPO,Standard LED,,Mass Production,Premium VR/MR,2023
+TCL-CSOT,2.56-inch Ultra-Low Power VR,2.56,,,1500,,96% DCI-P3,COA,MiniLED,,Development,VR Headsets,2025
+Sharp,LS029B3SX04,2.9,1440,1440,700,120,,TFT,Standard LED,,Mass Production,VR HMDs,2022
+Sharp,LS029B3SX02,2.9,1440,1440,700,,,TFT,Standard LED,,Mass Production,VR HMDs,2020

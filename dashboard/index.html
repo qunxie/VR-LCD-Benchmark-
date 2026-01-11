@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR LCD Display Benchmark Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="10" rx="2"/>
+                            <circle cx="8" cy="12" r="2"/>
+                            <circle cx="16" cy="12" r="2"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>VR LCD Benchmark</h1>
+                        <span class="subtitle">High PPI Display Technology Analysis</span>
+                    </div>
+                </div>
+                <div class="header-meta">
+                    <span class="date">January 2026</span>
+                    <span class="badge">4 Vendors</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Key Metrics -->
+        <section class="metrics-grid">
+            <div class="metric-card highlight">
+                <div class="metric-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-value">2,527</span>
+                    <span class="metric-label">Highest PPI</span>
+                    <span class="metric-detail">JDI 4K×4K Microdisplay</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon cyan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <path d="M8 21h8M12 17v4"/>
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-value">12</span>
+                    <span class="metric-label">Products Analyzed</span>
+                    <span class="metric-detail">Across all vendors</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-value">120Hz</span>
+                    <span class="metric-label">Max Refresh Rate</span>
+                    <span class="metric-detail">BOE & Sharp production</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <div class="metric-content">
+                    <span class="metric-value">100%</span>
+                    <span class="metric-label">Best Color Gamut</span>
+                    <span class="metric-detail">DCI-P3 (BOE MiniLED)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- PPI Comparison Chart -->
+            <section class="card chart-card ppi-chart">
+                <div class="card-header">
+                    <h2>Pixel Density Comparison</h2>
+                    <span class="card-badge">PPI Rankings</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="ppiChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Vendor Rankings -->
+            <section class="card rankings-card">
+                <div class="card-header">
+                    <h2>Vendor Rankings</h2>
+                    <span class="card-badge">By Max PPI</span>
+                </div>
+                <div class="rankings-list">
+                    <div class="ranking-item gold">
+                        <span class="rank">1</span>
+                        <div class="vendor-info">
+                            <span class="vendor-name">JDI</span>
+                            <span class="vendor-country">Japan</span>
+                        </div>
+                        <div class="vendor-stats">
+                            <span class="ppi-value">2,527 PPI</span>
+                            <div class="ppi-bar" style="--width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="ranking-item silver">
+                        <span class="rank">2</span>
+                        <div class="vendor-info">
+                            <span class="vendor-name">BOE</span>
+                            <span class="vendor-country">China</span>
+                        </div>
+                        <div class="vendor-stats">
+                            <span class="ppi-value">2,117 PPI</span>
+                            <div class="ppi-bar" style="--width: 84%"></div>
+                        </div>
+                    </div>
+                    <div class="ranking-item bronze">
+                        <span class="rank">3</span>
+                        <div class="vendor-info">
+                            <span class="vendor-name">TCL-CSOT</span>
+                            <span class="vendor-country">China</span>
+                        </div>
+                        <div class="vendor-stats">
+                            <span class="ppi-value">1,512 PPI</span>
+                            <div class="ppi-bar" style="--width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <span class="rank">4</span>
+                        <div class="vendor-info">
+                            <span class="vendor-name">Sharp</span>
+                            <span class="vendor-country">Japan</span>
+                        </div>
+                        <div class="vendor-stats">
+                            <span class="ppi-value">700 PPI</span>
+                            <div class="ppi-bar" style="--width: 28%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technology Radar -->
+            <section class="card tech-card">
+                <div class="card-header">
+                    <h2>Technology Capabilities</h2>
+                    <span class="card-badge">Feature Matrix</span>
+                </div>
+                <div class="chart-container radar-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Product Portfolio -->
+            <section class="card portfolio-card">
+                <div class="card-header">
+                    <h2>Product Portfolio Size</h2>
+                    <span class="card-badge">VR LCD Products</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <!-- Detailed Specifications Table -->
+        <section class="card table-card">
+            <div class="card-header">
+                <h2>Product Specifications</h2>
+                <div class="table-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="production">Production</button>
+                    <button class="filter-btn" data-filter="development">Development</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Vendor</th>
+                            <th>Product</th>
+                            <th>Size</th>
+                            <th>Resolution</th>
+                            <th>PPI</th>
+                            <th>Refresh</th>
+                            <th>Technology</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-status="development">
+                            <td><span class="vendor-badge jdi">JDI</span></td>
+                            <td>4K×4K IPS Microdisplay</td>
+                            <td>2.15"</td>
+                            <td>3840×3840</td>
+                            <td><span class="ppi-highlight">2,527</span></td>
+                            <td>—</td>
+                            <td><span class="tech-tag">LTPO</span><span class="tech-tag">COA</span></td>
+                            <td><span class="status-badge dev">Development</span></td>
+                        </tr>
+                        <tr data-status="development">
+                            <td><span class="vendor-badge boe">BOE</span></td>
+                            <td>4K×4K LTPO COA LCD</td>
+                            <td>2.56"</td>
+                            <td>3840×3840</td>
+                            <td><span class="ppi-highlight">2,117</span></td>
+                            <td>—</td>
+                            <td><span class="tech-tag">LTPO</span><span class="tech-tag">COA</span></td>
+                            <td><span class="status-badge dev">Development</span></td>
+                        </tr>
+                        <tr data-status="production">
+                            <td><span class="vendor-badge boe">BOE</span></td>
+                            <td>2.56" Fast LCD</td>
+                            <td>2.56"</td>
+                            <td>2160×2160</td>
+                            <td>1,192</td>
+                            <td>120Hz</td>
+                            <td><span class="tech-tag">Fast LCD</span></td>
+                            <td><span class="status-badge prod">Production</span></td>
+                        </tr>
+                        <tr data-status="production">
+                            <td><span class="vendor-badge jdi">JDI</span></td>
+                            <td>2.1" LTPS TFT-LCD</td>
+                            <td>2.1"</td>
+                            <td>—</td>
+                            <td>1,058</td>
+                            <td>—</td>
+                            <td><span class="tech-tag">LTPS</span></td>
+                            <td><span class="status-badge prod">Production</span></td>
+                        </tr>
+                        <tr data-status="production">
+                            <td><span class="vendor-badge boe">BOE</span></td>
+                            <td>2.48" MiniLED LCD</td>
+                            <td>2.48"</td>
+                            <td>1800×1920</td>
+                            <td>1,058</td>
+                            <td>90Hz</td>
+                            <td><span class="tech-tag">MiniLED</span></td>
+                            <td><span class="status-badge prod">Production</span></td>
+                        </tr>
+                        <tr data-status="production">
+                            <td><span class="vendor-badge boe">BOE</span></td>
+                            <td>5.46" Fast LCD</td>
+                            <td>5.46"</td>
+                            <td>1920×3664</td>
+                            <td>773</td>
+                            <td>120Hz</td>
+                            <td><span class="tech-tag">Fast LCD</span></td>
+                            <td><span class="status-badge prod">Production</span></td>
+                        </tr>
+                        <tr data-status="production">
+                            <td><span class="vendor-badge sharp">Sharp</span></td>
+                            <td>LS029B3SX04</td>
+                            <td>2.9"</td>
+                            <td>1440×1440</td>
+                            <td>700</td>
+                            <td>120Hz</td>
+                            <td><span class="tech-tag">TFT</span></td>
+                            <td><span class="status-badge prod">Production</span></td>
+                        </tr>
+                        <tr data-status="production">
+                            <td><span class="vendor-badge csot">TCL-CSOT</span></td>
+                            <td>2.1" Mini LED VR Display</td>
+                            <td>2.1"</td>
+                            <td>2280×2280</td>
+                            <td><span class="ppi-highlight">1,512</span></td>
+                            <td>120Hz</td>
+                            <td><span class="tech-tag">MiniLED</span></td>
+                            <td><span class="status-badge prod">Production</span></td>
+                        </tr>
+                        <tr data-status="production">
+                            <td><span class="vendor-badge csot">TCL-CSOT</span></td>
+                            <td>2.1" LTPO-VR Fast-LCD</td>
+                            <td>2.1"</td>
+                            <td>2280×2280</td>
+                            <td><span class="ppi-highlight">1,512</span></td>
+                            <td>—</td>
+                            <td><span class="tech-tag">LTPO</span><span class="tech-tag">Fast LCD</span></td>
+                            <td><span class="status-badge prod">Production</span></td>
+                        </tr>
+                        <tr data-status="development">
+                            <td><span class="vendor-badge csot">TCL-CSOT</span></td>
+                            <td>2.56" Ultra-Low Power VR</td>
+                            <td>2.56"</td>
+                            <td>—</td>
+                            <td><span class="ppi-highlight">1,500</span></td>
+                            <td>—</td>
+                            <td><span class="tech-tag">COA</span><span class="tech-tag">MiniLED</span></td>
+                            <td><span class="status-badge dev">Development</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Vendor Deep Dive Cards -->
+        <section class="vendor-grid">
+            <div class="vendor-card jdi-card">
+                <div class="vendor-header">
+                    <div class="vendor-logo">JDI</div>
+                    <span class="vendor-label">Japan Display Inc.</span>
+                </div>
+                <div class="vendor-body">
+                    <div class="vendor-stat-row">
+                        <span class="stat-label">Peak PPI</span>
+                        <span class="stat-value gold">2,527</span>
+                    </div>
+                    <div class="vendor-stat-row">
+                        <span class="stat-label">Products</span>
+                        <span class="stat-value">2</span>
+                    </div>
+                    <div class="vendor-tech">
+                        <span class="tech-pill">LTPO</span>
+                        <span class="tech-pill">COA</span>
+                        <span class="tech-pill">LTPS</span>
+                    </div>
+                    <div class="vendor-strengths">
+                        <h4>Strengths</h4>
+                        <ul>
+                            <li>World-leading pixel density</li>
+                            <li>Advanced backplane technology</li>
+                            <li>Strong IP portfolio</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="vendor-footer">
+                    <span class="market-position">Premium / Enterprise</span>
+                </div>
+            </div>
+
+            <div class="vendor-card boe-card">
+                <div class="vendor-header">
+                    <div class="vendor-logo">BOE</div>
+                    <span class="vendor-label">BOE Technology Group</span>
+                </div>
+                <div class="vendor-body">
+                    <div class="vendor-stat-row">
+                        <span class="stat-label">Peak PPI</span>
+                        <span class="stat-value">2,117</span>
+                    </div>
+                    <div class="vendor-stat-row">
+                        <span class="stat-label">Products</span>
+                        <span class="stat-value gold">5+</span>
+                    </div>
+                    <div class="vendor-tech">
+                        <span class="tech-pill">LTPO</span>
+                        <span class="tech-pill">MiniLED</span>
+                        <span class="tech-pill">Fast LCD</span>
+                    </div>
+                    <div class="vendor-strengths">
+                        <h4>Strengths</h4>
+                        <ul>
+                            <li>Most comprehensive portfolio</li>
+                            <li>Competitive pricing</li>
+                            <li>Volume manufacturing</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="vendor-footer">
+                    <span class="market-position">Volume Leader</span>
+                </div>
+            </div>
+
+            <div class="vendor-card sharp-card">
+                <div class="vendor-header">
+                    <div class="vendor-logo">Sharp</div>
+                    <span class="vendor-label">Sharp Corporation</span>
+                </div>
+                <div class="vendor-body">
+                    <div class="vendor-stat-row">
+                        <span class="stat-label">Peak PPI</span>
+                        <span class="stat-value">700</span>
+                    </div>
+                    <div class="vendor-stat-row">
+                        <span class="stat-label">Products</span>
+                        <span class="stat-value">2</span>
+                    </div>
+                    <div class="vendor-tech">
+                        <span class="tech-pill">TFT</span>
+                        <span class="tech-pill">120Hz</span>
+                    </div>
+                    <div class="vendor-strengths">
+                        <h4>Strengths</h4>
+                        <ul>
+                            <li>Proven reliability</li>
+                            <li>High refresh rate</li>
+                            <li>Established supply chain</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="vendor-footer">
+                    <span class="market-position">Reliable / Mature</span>
+                </div>
+            </div>
+
+            <div class="vendor-card csot-card">
+                <div class="vendor-header">
+                    <div class="vendor-logo">TCL-CSOT</div>
+                    <span class="vendor-label">China Star Optoelectronics</span>
+                </div>
+                <div class="vendor-body">
+                    <div class="vendor-stat-row">
+                        <span class="stat-label">Peak PPI</span>
+                        <span class="stat-value">1,512</span>
+                    </div>
+                    <div class="vendor-stat-row">
+                        <span class="stat-label">Products</span>
+                        <span class="stat-value">3</span>
+                    </div>
+                    <div class="vendor-tech">
+                        <span class="tech-pill">LTPO</span>
+                        <span class="tech-pill">MiniLED</span>
+                        <span class="tech-pill">COA</span>
+                    </div>
+                    <div class="vendor-strengths">
+                        <h4>Strengths</h4>
+                        <ul>
+                            <li>1,512 PPI mass production</li>
+                            <li>100,000:1 contrast ratio</li>
+                            <li>Varjo XR-4 partnership</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="vendor-footer">
+                    <span class="market-position">Enterprise / Varjo Partner</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Timeline -->
+        <section class="card timeline-card">
+            <div class="card-header">
+                <h2>Technology Evolution Timeline</h2>
+                <span class="card-badge">2018-2027</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker gen1"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2018-2020</span>
+                        <h4>Generation 1</h4>
+                        <p>800-1,100 PPI • JDI, BOE, Sharp enter market</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker gen2"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2021-2023</span>
+                        <h4>Generation 2</h4>
+                        <p>1,100-1,500 PPI • Fast LCD, MiniLED introduced</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker gen3"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2024-2025</span>
+                        <h4>Generation 3</h4>
+                        <p>2,000-2,200 PPI • LTPO/COA mainstream</p>
+                    </div>
+                </div>
+                <div class="timeline-item active">
+                    <div class="timeline-marker gen4"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2025+</span>
+                        <h4>Generation 4</h4>
+                        <p>2,500+ PPI • JDI world record achieved</p>
+                    </div>
+                </div>
+                <div class="timeline-item future">
+                    <div class="timeline-marker gen5"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2026-2027</span>
+                        <h4>Generation 5</h4>
+                        <p>3,000+ PPI • Retina-quality VR expected</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <span>VR LCD Display Benchmark Study • January 2026</span>
+                <span class="footer-note">Data compiled from manufacturer specifications and industry reports</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
